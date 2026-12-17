@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>Hello {{user['name']}} 👋</h2>
+  <h3>Your Points: {{user['points']}} ⭐ | 1 Report = 10 Points, Resolved = +20</h3>
+  <a href="/new_complaint" class="btn">+ New Report</a>
+  <h3 style="margin-top:20px">My Reports</h3>
+  {% for c in complaints %}
+  <div class="card">
+    <b>{{c['title']}}</b> - {{c['area']}} - <span>{{c['status']}}</span>
+    <p>{{c['description']}}</p>
+  </div>
+  {% else %}<p>No reports yet.</p>{% endfor %}
+</div>
+{% endblock %}

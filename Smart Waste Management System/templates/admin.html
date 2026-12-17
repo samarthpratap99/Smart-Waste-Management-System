@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+<h2>Admin Panel - All Reports</h2>
+{% for c in complaints %}
+<div class="card">
+  <b>{{c['title']}}</b> by {{c['name']}} | {{c['area']}} | {{c['status']}}
+  <p>{{c['description']}}</p>
+  {% if c['photo'] %}<img src="/static/uploads/{{c['photo']}}" style="width:200px;border-radius:8px">{% endif %}
+  <br><br>
+  <a href="/update_status/{{c['id']}}/In Progress" class="btn small">In Progress</a>
+  <a href="/update_status/{{c['id']}}/Resolved" class="btn small green">Resolved</a>
+  <a href="/update_status/{{c['id']}}/Pending" class="btn small red">Pending</a>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

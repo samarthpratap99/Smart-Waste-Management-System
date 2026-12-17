@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-box">
+<h2>Report Garbage</h2>
+<form method="POST" enctype="multipart/form-data">
+  <input name="title" placeholder="Title - e.g. Garbage in street" required>
+  <input name="area" placeholder="Area / Location - e.g. Civil Lines, Moradabad" required>
+  <textarea name="description" placeholder="Write full address" required></textarea>
+  <label>Photo of Garbage:</label>
+  <input type="file" name="photo" accept="image/*">
+  <button class="btn">Submit Report</button>
+</form>
+</div>
+{% endblock %}
